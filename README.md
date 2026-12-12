@@ -222,7 +222,7 @@ In `settings.json`, under `context_servers`:
 }
 ```
 
-Any other MCP-compatible client (Claude.ai web/desktop remote connectors aside) takes the same `command`/`args`/`env` shape — point it at `node` + the absolute path to `dist/index.js`, with `BING_WEBMASTER_API_KEY` set.
+Any other MCP-compatible client (Claude.ai web/desktop remote connectors aside) takes the same `command`/`args`/`env` shape: point it at `node` and the absolute path to `dist/index.js`, with `BING_WEBMASTER_API_KEY` set.
 
 ## Notes on API documentation gaps
 
