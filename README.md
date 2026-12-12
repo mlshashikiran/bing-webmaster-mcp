@@ -237,6 +237,72 @@ In `settings.json`, under `context_servers`:
 
 Any other MCP-compatible client (Claude.ai web/desktop remote connectors aside) takes the same `command`/`args`/`env` shape: point it at `node` and the absolute path to `dist/index.js`, with `BING_WEBMASTER_API_KEY` set.
 
+## Usage examples
+
+Once the server is connected, ask your MCP client in plain language and it picks the tool. These are the underlying calls it makes.
+
+**List your sites:**
+
+```json
+{ "name": "bing_get_user_sites", "arguments": {} }
+```
+
+**Submit a URL for crawling:**
+
+```json
+{
+  "name": "bing_submit_url",
+  "arguments": {
+    "site_url": "https://example.com/",
+    "url": "https://example.com/new-blog-post"
+  }
+}
+```
+
+**Submit a sitemap:**
+
+```json
+{
+  "name": "bing_submit_feed",
+  "arguments": {
+    "site_url": "https://example.com/",
+    "feed_url": "https://example.com/sitemap.xml"
+  }
+}
+```
+
+**Top queries driving traffic to a site:**
+
+```json
+{
+  "name": "bing_get_query_stats",
+  "arguments": { "site_url": "https://example.com/" }
+}
+```
+
+**Crawl errors for a site:**
+
+```json
+{
+  "name": "bing_get_crawl_issues",
+  "arguments": { "site_url": "https://example.com/" }
+}
+```
+
+**Check index status for one page:**
+
+```json
+{
+  "name": "bing_get_url_info",
+  "arguments": {
+    "site_url": "https://example.com/",
+    "url": "https://example.com/pricing"
+  }
+}
+```
+
+Exact argument names/types for every tool are in its Zod input schema (`src/tools/*.ts`); an MCP client's tool inspector or `npx @modelcontextprotocol/inspector node dist/index.js` lists them all.
+
 ## Notes on API documentation gaps
 
 Bing's public `IWebmasterApi` reference confirms every method signature and most request shapes, but a few operations' nested object types are not fully documented (no published field names or JSON samples):
