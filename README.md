@@ -164,6 +164,66 @@ Add the same shape to `claude_desktop_config.json` (macOS: `~/Library/Applicatio
 
 Restart Claude Desktop (or run `/mcp` in Claude Code) after adding the config.
 
+### Add to Cursor
+
+Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
+
+```json
+{
+  "mcpServers": {
+    "bing-webmaster": {
+      "command": "node",
+      "args": ["/absolute/path/to/bing-webmaster-mcp/dist/index.js"],
+      "env": {
+        "BING_WEBMASTER_API_KEY": "your-key-here"
+      }
+    }
+  }
+}
+```
+
+### Add to Windsurf
+
+Same block in `~/.codeium/windsurf/mcp_config.json`, then reload from Windsurf's MCP settings panel.
+
+### Add to Cline (VS Code extension)
+
+Same block in `cline_mcp_settings.json`, opened from Cline's MCP Servers panel ("Configure MCP Servers").
+
+### Add to Continue.dev
+
+In `config.yaml`, under `mcpServers`:
+
+```yaml
+mcpServers:
+  - name: bing-webmaster
+    command: node
+    args:
+      - /absolute/path/to/bing-webmaster-mcp/dist/index.js
+    env:
+      BING_WEBMASTER_API_KEY: your-key-here
+```
+
+### Add to Zed
+
+In `settings.json`, under `context_servers`:
+
+```json
+{
+  "context_servers": {
+    "bing-webmaster": {
+      "command": {
+        "path": "node",
+        "args": ["/absolute/path/to/bing-webmaster-mcp/dist/index.js"],
+        "env": { "BING_WEBMASTER_API_KEY": "your-key-here" }
+      }
+    }
+  }
+}
+```
+
+Any other MCP-compatible client (Claude.ai web/desktop remote connectors aside) takes the same `command`/`args`/`env` shape — point it at `node` + the absolute path to `dist/index.js`, with `BING_WEBMASTER_API_KEY` set.
+
 ## Notes on API documentation gaps
 
 Bing's public `IWebmasterApi` reference confirms every method signature and most request shapes, but a few operations' nested object types are not fully documented (no published field names or JSON samples):
