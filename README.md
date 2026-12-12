@@ -1,5 +1,9 @@
 # Bing Webmaster MCP Server
 
+[![npm version](https://img.shields.io/npm/v/bing-webmaster-mcp-server.svg)](https://www.npmjs.com/package/bing-webmaster-mcp-server)
+[![npm downloads](https://img.shields.io/npm/dm/bing-webmaster-mcp-server.svg)](https://www.npmjs.com/package/bing-webmaster-mcp-server)
+[![license](https://img.shields.io/npm/l/bing-webmaster-mcp-server.svg)](LICENSE)
+
 An MCP (Model Context Protocol) server that exposes the full [Bing Webmaster Tools API](https://learn.microsoft.com/en-us/bingwebmaster/) as 62 tools, over stdio, for use with Claude Code, Claude Desktop, or any other MCP-compatible client.
 
 It covers every public operation in Bing's `IWebmasterApi` interface: site management, URL/content submission, traffic and keyword stats, crawl control, backlinks, content blocking, geo-targeting, URL normalization, sitemaps/feeds, and (deprecated but still callable) deep-link management.
@@ -100,7 +104,16 @@ Every tool calls `https://ssl.bing.com/webmaster/api.svc/json/<Operation>` with 
 
 ## Setup
 
+Install from npm:
+
 ```bash
+npm install -g bing-webmaster-mcp-server
+```
+
+Or build from source:
+
+```bash
+git clone https://github.com/mlshashikiran/bing-webmaster-mcp.git
 cd bing-webmaster-mcp
 npm install
 npm run build
@@ -236,3 +249,7 @@ Bing's public `IWebmasterApi` reference confirms every method signature and most
 If a call using these tools is rejected, check the exact value Bing Webmaster Tools' own dashboard sends for the equivalent UI action (via browser dev tools) and pass that instead.
 
 Two other obsolete-but-still-present quirks: `GetDeepLink`, `GetDeepLinkAlgoUrls`, and `UpdateDeepLink` are marked `Obsolete` in Bing's .NET reference, yet the REST operations still exist, so they are implemented but labeled deprecated in their tool descriptions. `SubmitContent`'s `httpMessage` parameter must be a base64-encoded full HTTP response (status line, headers, blank CRLF line, then body) — not just the page body — exactly as documented by Bing.
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=mlshashikiran/bing-webmaster-mcp&type=Date)](https://www.star-history.com/#mlshashikiran/bing-webmaster-mcp&Date)
